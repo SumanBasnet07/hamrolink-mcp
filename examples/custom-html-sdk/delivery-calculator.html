@@ -1,0 +1,116 @@
+<!--
+  Pass this HTML, CSS, and JS to HamroLink MCP `add_website_page` (or `page.add_section`):
+  HamroLink compiles scoped CSS via PostCSS AST isolation and executes JS inside a CSP-sandboxed iframe.
+-->
+<div class="hl-calc-card">
+  <span class="hl-badge">Nepal Courier Estimator</span>
+  <h2>Instant Delivery Rate &amp; ETA Calculator</h2>
+  <p class="hl-sub">Estimate Kathmandu Valley vs. outside-valley shipping fees in NPR before checkout.</p>
+
+  <div class="hl-grid">
+    <label>
+      <span>Delivery Zone</span>
+      <select id="hl-zone">
+        <option value="valley">Kathmandu / Lalitpur / Bhaktapur (Rs 100 • 24 hrs)</option>
+        <option value="major">Pokhara / Chitwan / Butwal / Biratnagar (Rs 180 • 2 days)</option>
+        <option value="other">Other Districts Across Nepal (Rs 220 • 3–4 days)</option>
+      </select>
+    </label>
+
+    <label>
+      <span>Order Subtotal (NPR)</span>
+      <input id="hl-subtotal" type="number" min="0" value="1800" />
+    </label>
+  </div>
+
+  <div class="hl-result" id="hl-result">
+    Estimated Shipping: <strong>NPR 100</strong> (24 hrs) — Add NPR 700 more for Free Delivery
+  </div>
+</div>
+
+<style>
+  .hl-calc-card {
+    max-width: 640px;
+    margin: 24px auto;
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    font-family: var(--hl-font, system-ui, sans-serif);
+    color: #0f172a;
+  }
+  .hl-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: var(--hl-primary, #4f46e5);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .hl-calc-card h2 {
+    margin: 10px 0 6px;
+    font-size: 22px;
+  }
+  .hl-sub {
+    margin: 0 0 18px;
+    color: #475569;
+    font-size: 14px;
+  }
+  .hl-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .hl-grid label span {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #334155;
+  }
+  .hl-grid select,
+  .hl-grid input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+  .hl-result {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 14px;
+  }
+</style>
+
+<script>
+  const FREE_THRESHOLD = 2500;
+  const RATES = {
+    valley: { fee: 100, eta: "24 hrs" },
+    major: { fee: 180, eta: "2 days" },
+    other: { fee: 220, eta: "3–4 days" },
+  };
+  const zoneEl = document.getElementById("hl-zone");
+  const subEl = document.getElementById("hl-subtotal");
+  const outEl = document.getElementById("hl-result");
+
+  function updateShipping() {
+    const subtotal = Math.max(0, Number(subEl.value) || 0);
+    const { fee, eta } = RATES[zoneEl.value] || RATES.valley;
+    if (subtotal >= FREE_THRESHOLD) {
+      outEl.innerHTML = `Estimated Shipping: <strong>FREE (NPR 0)</strong> (${eta})`;
+      return;
+    }
+    const remaining = FREE_THRESHOLD - subtotal;
+    outEl.innerHTML = `Estimated Shipping: <strong>NPR ${fee}</strong> (${eta}) — Add NPR ${remaining} more for Free Delivery`;
+  }
+
+  zoneEl.addEventListener("change", updateShipping);
+  subEl.addEventListener("input", updateShipping);
+  updateShipping();
+</script>

@@ -88,6 +88,21 @@ curl -X POST https://app.hamrolink.com/api/mcp/messages \
 
 ---
 
+## End-to-End Business Playbooks (Copy-Paste Prompts)
+
+Ready-to-run prompt sequences (English & Romanized Nepali) for operating a complete business workflow through HamroLink MCP:
+
+| Vertical / Workflow | Guide & Copy-Paste Prompts |
+| :--- | :--- |
+| **Full E-Commerce Store (0% Fee QR)** | [`playbooks/full-ecommerce-store.md`](./playbooks/full-ecommerce-store.md) — Site launch, multi-variant size/color products (parent-product metered), eSewa/Khalti/Fonepay QR setup, flash sales, Udharo & 13% VAT invoicing |
+| **Full Education Consultancy CRM** | [`playbooks/full-education-consultancy.md`](./playbooks/full-education-consultancy.md) — Consultancy site, services, 6-stage visa pipeline, overdue document radar, Amazon SES email reminders & 13% VAT bills |
+| **Full Restaurant & QR Menus** | [`playbooks/full-restaurant-qr.md`](./playbooks/full-restaurant-qr.md) — Printable Tables 1–10 QR menus, dish discounts & live Kitchen Order Tickets (KOT) |
+| **Full School Website & Admissions** | [`playbooks/full-school-os.md`](./playbooks/full-school-os.md) — Exam/holiday notices, calendar events & student admission enrollments |
+| **Full Fleet & Logistics OS** | [`playbooks/full-fleet-os.md`](./playbooks/full-fleet-os.md) — Vehicle status audits, diesel fuel logs, workshop repairs, serialized spare parts, drivers & trips |
+| **Custom HTML/CSS/JS SDK v2** | [`examples/custom-html-sdk/delivery-calculator.html`](./examples/custom-html-sdk/delivery-calculator.html) · [`consultancy-lead-card.html`](./examples/custom-html-sdk/consultancy-lead-card.html) |
+
+---
+
 ## Available API Scopes & Security Gates
 
 - **Scoped API Tokens**: `website:read`, `website:write`, `crm:read`, `blog:write`, `commerce:write`, `consultancy:read`, `school:write`, `email:send`, `analytics:read`
