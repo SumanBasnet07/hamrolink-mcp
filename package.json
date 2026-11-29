@@ -1,0 +1,42 @@
+{
+  "name": "@hamrolink/mcp-bridge",
+  "version": "1.0.0",
+  "description": "Stdio-to-HTTP JSON-RPC 2.0 bridge and official client configuration templates for HamroLink's 98-tool Model Context Protocol (MCP) Business OS.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "bin": {
+    "hamrolink-mcp": "./src/index.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "hamrolink",
+    "nepal",
+    "website-builder",
+    "esewa",
+    "khalti",
+    "fonepay",
+    "claude-desktop",
+    "cursor",
+    "chatgpt",
+    "ecommerce",
+    "crm"
+  ],
+  "homepage": "https://hamrolink.com/features/mcp-server",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SumanBasnet07/hamrolink-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SumanBasnet07/hamrolink-mcp/issues"
+  },
+  "author": "HamroLink <support@hamrolink.com>",
+  "license": "MIT",
+  "scripts": {
+    "start": "node ./src/index.mjs",
+    "check": "node --check ./src/index.mjs"
+  }
+}

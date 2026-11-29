@@ -1,0 +1,56 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "HamroLink Platform MCP Actions",
+    "version": "1.0.0",
+    "description": "Connect ChatGPT Actions to HamroLink's JSON-RPC 2.0 Business OS endpoint."
+  },
+  "servers": [
+    {
+      "url": "https://app.hamrolink.com"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/mcp/messages": {
+      "post": {
+        "operationId": "callHamroLinkMcp",
+        "summary": "Execute a JSON-RPC 2.0 MCP method (tools/list, tools/call)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["jsonrpc", "id", "method"],
+                "properties": {
+                  "jsonrpc": { "type": "string", "enum": ["2.0"] },
+                  "id": { "type": "integer", "example": 1 },
+                  "method": { "type": "string", "example": "tools/call" },
+                  "params": { "type": "object" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 tool result payload"
+          }
+        }
+      }
+    }
+  }
+}

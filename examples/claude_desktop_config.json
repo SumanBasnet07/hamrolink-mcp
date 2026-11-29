@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "hamrolink-remote-sse": {
+      "url": "https://app.hamrolink.com/api/mcp/sse",
+      "headers": {
+        "Authorization": "Bearer YOUR_HL_LIVE_API_KEY"
+      }
+    },
+    "hamrolink-local-stdio-bridge": {
+      "command": "node",
+      "args": ["/absolute/path/to/hamrolink-mcp/src/index.mjs"],
+      "env": {
+        "HAMROLINK_API_KEY": "YOUR_HL_LIVE_API_KEY",
+        "HAMROLINK_MCP_URL": "https://app.hamrolink.com/api/mcp/messages"
+      }
+    }
+  }
+}
