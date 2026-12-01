@@ -12,16 +12,42 @@ Connect **Claude Desktop**, **Cursor**, **ChatGPT**, **Gemini**, or custom AI ag
 | :--- | :--- |
 | **MCP SSE / HTTP Endpoint** | `https://app.hamrolink.com/api/mcp/sse` |
 | **MCP JSON-RPC 2.0 POST Endpoint** | `https://app.hamrolink.com/api/mcp/messages` |
+| **OAuth 2.0 Discovery (RFC 8414)** | `https://app.hamrolink.com/.well-known/oauth-authorization-server` |
+| **OAuth Authorize / Token** | `https://app.hamrolink.com/authorize` · `https://app.hamrolink.com/token` |
 | **Developer Keys & Scopes Portal** | `https://app.hamrolink.com/developer/mcp` |
 | **MCP Architecture & Docs** | [hamrolink.com/features/mcp-server](https://hamrolink.com/features/mcp-server) |
 
-> Generate a scoped Bearer token (`Authorization: Bearer <API_KEY>`) inside **Settings -> Developer -> MCP Access** at [app.hamrolink.com/developer/mcp](https://app.hamrolink.com/developer/mcp).
+> **No API Key Needed for Web AI Apps:** Connect **ChatGPT**, **Google Gemini**, and **Claude.ai** via **1-Click OAuth 2.0** simply by pasting HamroLink's URL and signing into your HamroLink account. Scoped Bearer keys (`hl_live_...`) are also available for **Cursor**, **Claude Desktop**, local stdio bridges, and scripts at [app.hamrolink.com/developer/mcp](https://app.hamrolink.com/developer/mcp).
 
 ---
 
-## Quick Setup by AI Client
+## Method 1: 1-Click Keyless OAuth 2.0 (ChatGPT, Gemini & Claude Web — Recommended)
 
-### 1. Claude Desktop & Cursor (Direct Remote SSE)
+### ChatGPT (No API Key Required)
+1. Open ChatGPT Connectors / Custom GPT Action OAuth settings and enter:
+   - **Server / Action URL**: `https://app.hamrolink.com/api/mcp/messages` *(or `https://app.hamrolink.com/api/mcp/sse` for MCP connector fields)*
+   - **Client ID**: `chatgpt`
+   - **Authorization URL**: `https://app.hamrolink.com/authorize`
+   - **Token URL**: `https://app.hamrolink.com/token`
+2. Click **Connect / Authorize** and approve your signed-in HamroLink workspace.
+
+### Google Gemini Connected App (No API Key Required)
+1. Open Google Gemini MCP / Connected App settings and paste **MCP Server URL**: `https://app.hamrolink.com/api/mcp/sse`
+2. If prompted for *"Enter your OAuth client ID and client secret to connect"*, enter:
+   - **Client ID**: `gemini`
+   - **Client Secret**: `hamrolink`
+3. Sign in to HamroLink and click **Authorize**.
+
+### Claude.ai Web Custom Connector (No API Key Required)
+1. In **Claude.ai**, navigate to **Settings → Connectors → Add Custom Connector**.
+2. Paste **Server URL**: `https://app.hamrolink.com/api/mcp/sse` *(or `https://app.hamrolink.com/api/mcp/messages`)*.
+3. Claude discovers OAuth metadata from `https://app.hamrolink.com/.well-known/oauth-authorization-server` automatically (or enter Authorization URL `https://app.hamrolink.com/authorize` and Token URL `https://app.hamrolink.com/token`), then click **Authorize**.
+
+---
+
+## Method 2: Bearer API Key & Local Stdio Bridge (Claude Desktop, Cursor, cURL)
+
+### 1. Claude Desktop & Cursor (Direct Remote SSE with Bearer Key)
 
 Add this entry to your Claude Desktop config (`claude_desktop_config.json`) or Cursor MCP config (`.cursor/mcp.json`):
 
