@@ -1,0 +1,14 @@
+startCommand:
+  type: url
+  url: https://app.hamrolink.com/api/mcp/sse
+  configSchema:
+    type: object
+    required:
+      - tenantSecretKey
+    properties:
+      tenantSecretKey:
+        type: string
+        title: Tenant Secret Key
+        description: Your HamroLink MCP API Key (starts with hl_live_) from app.hamrolink.com -> Developer -> MCP Settings, or leave blank if using OAuth 2.1.
+  exampleConfig:
+    tenantSecretKey: hl_live_your_tenant_secret_key
